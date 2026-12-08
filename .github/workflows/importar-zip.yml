@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'BIEN_AMARGOS_V4_1_GITHUB_PREPARADO.zip'
+      - '.github/workflows/importar-zip.yml'
   workflow_dispatch:
 
 permissions:
@@ -32,6 +33,7 @@ jobs:
           python3 - <<'PY'
           import pathlib
           import zipfile
+          import shutil
 
           package = "BIEN_AMARGOS_V4_1_GITHUB_PREPARADO.zip"
           with zipfile.ZipFile(package) as z:
@@ -45,7 +47,17 @@ jobs:
                       raise SystemExit("Carpeta protegida en ZIP: " + entry.filename)
                   if path.name == ".env" or (path.name.startswith(".env.") and path.name != ".env.example"):
                       raise SystemExit("Variable privada en ZIP: " + entry.filename)
-              z.extractall(".")
+              for entry in z.infolist():
+                  path = pathlib.PurePosixPath(entry.filename)
+                  if path.parts[:2] == (".github", "workflows"):
+                      print("Omitiendo workflow del ZIP:", entry.filename)
+                      continue
+                  if entry.is_dir():
+                      continue
+                  dest = pathlib.Path(".").joinpath(*path.parts)
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(entry) as src, dest.open("wb") as dst:
+                      shutil.copyfileobj(src, dst)
           PY
           test -f package.json
           test -f server/index.ts

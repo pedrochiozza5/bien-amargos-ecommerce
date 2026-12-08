@@ -1,0 +1,34 @@
+# Dependencias y resultados de builds
+node_modules/
+dist/
+dist-server/
+coverage/
+playwright-report/
+test-results/
+.cache/
+
+# Secretos: jamás publicar variables o llaves privadas
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+*service_account*.json
+
+# Fotos subidas y datos persistentes de la tienda
+uploads/
+storage/
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.sql.gz
+
+# Archivos locales y temporales
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

@@ -1,0 +1,21 @@
+BIEN AMARGOS / BIEN YERBADOS V2.2 — PRODUCT STUDIO PRO
+=======================================================
+
+Este ZIP contiene el CÓDIGO FUENTE actualizado para Hostinger (Node 22 / MySQL).
+NO es una actualización automática de producción. NO incluye node_modules, .env,
+base de datos real ni archivos privados de uploads.
+
+1) Respaldar MySQL, uploads y fuente V2.1.
+2) Desplegar el código en STAGING, no sobre producción.
+3) Instalar dependencias: npm ci
+4) Ejecutar la migración aditiva (si tu API aún no la completó):
+   database/migrations/V2_2_IMAGE_CONTEXTS.sql
+   (requiere V2.1 aplicada; sólo agrega 4 columnas TEXT NULL).
+5) Construir: npm run build
+6) Iniciar: npm start
+7) Probar catálogo, ficha, menú admin, fotos y variantes + checkout.
+8) Sólo publicar si pasa el recorrido completo y la DB está respaldada.
+
+IMPORTANTE: El entorno donde se preparó este archivo NO pudo descargar npm
+ni probar navegador/Hostinger/MySQL. Las pruebas unitarias y validaciones
+estáticas sí pasaron. Ver V2_2_INFORME.md y README_V2_2_PRODUCT_STUDIO_PRO.md.

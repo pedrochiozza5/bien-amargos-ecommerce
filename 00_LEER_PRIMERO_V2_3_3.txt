@@ -1,0 +1,9 @@
+BIEN AMARGOS V2.3.3 — INTRO DESKTOP EDITORIAL
+
+Corregida la presentación en PC: ya no se usa el archivo panorámico con franjas desenfocadas. El material original es vertical y se presenta en una ventana cinematográfica a la derecha, con el logotipo y textos sobre fondo verde a la izquierda.
+
+Se conserva la intro de celular y el resto de la tienda. Sin migraciones SQL.
+
+Antes de reemplazar archivos: respaldo de sitio, base de datos y carpeta de uploads.
+Node 22: npm ci && npm run build, comprobar rutas /intro y probar /?probar-intro=1.
+Vea README_V2_3_3_PC.md para procedimiento completo.

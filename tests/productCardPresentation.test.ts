@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { cardInitialVariant, cardPricing, cardPurchase, cardVariants } from '../src/lib/productCardPresentation.ts';
+import type { Product, ProductVariant } from '../src/lib/types.ts';
+const a:ProductVariant={id:1,name:'Color',value:'Negro',sku:'N',price:50000,stockQty:3,lowStockThreshold:0,trackStock:true,active:true,sortOrder:2};
+const b:ProductVariant={...a,id:2,value:'Bordó',sku:'B',price:35000,stockQty:1,sortOrder:1};
+const base:Product={id:1,brandId:'amargos',name:'Mate',slug:'mate',sku:'M',price:50000,stockQty:3,lowStockThreshold:0,trackStock:true,featured:false,variants:[a,b],hasVariants:true};
+test('requires choice for multi-option product without default',()=>{assert.equal(cardInitialVariant(base),null);assert.equal(cardPurchase(base,null),'choose');assert.equal(cardPricing(base,null).price,35000);assert.equal(cardPricing(base,null).isStartingAt,true);});
+test('selected variant is the only price and purchase target',()=>{assert.equal(cardPurchase(base,b),'add');assert.equal(cardPricing(base,b).price,35000);assert.equal(cardPricing(base,b).isStartingAt,false);});
+test('only available default is initially selected',()=>{assert.equal(cardInitialVariant({...base,defaultVariantSku:'B'})?.id,2);assert.equal(cardInitialVariant({...base,defaultVariantSku:'B',variants:[a,{...b,stockQty:0}]}),null);});
+test('sold and inactive variants not purchased',()=>{assert.equal(cardPurchase({...base,variants:[{...a,stockQty:0},{...b,active:false}]},a),'sold');assert.equal(cardPurchase({...base,variants:[a,{...b,active:false}]},b),'add');assert.equal(cardPurchase({...base,variants:[]},null),'sold');});
+test('same price options do not show Desde and inactive options are ignored',()=>{assert.equal(cardPricing({...base,variants:[a,{...b,price:50000}]},null).isStartingAt,false);assert.deepEqual(cardVariants({...base,variants:[a,b,{...a,id:3,active:false}]}).map(v=>v.id),[2,1]);});
+test('legitimate discount, simple stock and one variant',()=>{const simple={...base,hasVariants:false,variants:[],effectivePrice:35000};assert.equal(cardPricing(simple,null).discount,30);assert.equal(cardPurchase(simple,null),'add');assert.equal(cardPurchase({...simple,stockQty:0},null),'sold');assert.equal(cardInitialVariant({...base,variants:[a]})?.id,1);});

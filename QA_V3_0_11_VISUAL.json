@@ -1,0 +1,155 @@
+{
+  "scope": "HTML aislado con CSS real y fotos del proyecto; editor ilustrativo, no ejecuci\u00f3n React",
+  "mobile_identical_widths": [
+    320,
+    375,
+    390,
+    430
+  ],
+  "results": [
+    {
+      "width": 320,
+      "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "overflow": false,
+      "columns": 1,
+      "minButton": 44
+    },
+    {
+      "width": 375,
+      "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "overflow": false,
+      "columns": 2,
+      "minButton": 44
+    },
+    {
+      "width": 390,
+      "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "overflow": false,
+      "columns": 2,
+      "minButton": 44
+    },
+    {
+      "width": 430,
+      "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "overflow": false,
+      "columns": 2,
+      "minButton": 44
+    },
+    {
+      "width": 768,
+      "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "overflow": false,
+      "columns": 3,
+      "minButton": 44
+    },
+    {
+      "width": 1024,
+      "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "overflow": false,
+      "columns": 3,
+      "minButton": 44
+    },
+    {
+      "width": 1280,
+      "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "overflow": false,
+      "columns": 4,
+      "minButton": 44
+    },
+    {
+      "width": 1440,
+      "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "overflow": false,
+      "columns": 4,
+      "minButton": 44
+    },
+    {
+      "width": 1920,
+      "ratios": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "overflow": false,
+      "columns": 5,
+      "minButton": 44
+    }
+  ]
+}

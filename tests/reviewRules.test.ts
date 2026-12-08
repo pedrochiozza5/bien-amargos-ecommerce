@@ -1,0 +1,8 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { reviewKey, tokenHash, invitationDays, validInvite, canReviewProducts } from '../server/lib/reviewRules.js';
+test('tokens hashed to unique SHA-256 digest',()=>{assert.equal(tokenHash('a').length,64);assert.notEqual(tokenHash('a'),tokenHash('b'));});
+test('expiry default and bounds',()=>{assert.equal(invitationDays(''),30);assert.equal(invitationDays('0'),1);assert.equal(invitationDays('1000'),90);assert.equal(invitationDays('abc'),30);});
+test('same product snapshot uses same key across different variants and catalogue deletion',()=>{assert.equal(reviewKey({id:1,sku:'MATE-1',brandId:'amargos',productName:'Mate'}),reviewKey({id:2,sku:'MATE-1',brandId:'amargos',productName:'Mate'}));assert.notEqual(reviewKey({id:1,sku:'MATE-1',brandId:'amargos'}),reviewKey({id:2,sku:'MATE-2',brandId:'amargos'}));assert.equal(reviewKey(null),'general');});
+test('only completed orders allow product reviews',()=>{for(const status of ['pending','ready','confirmed','cancelled','expired']) assert.equal(canReviewProducts({status}),false);assert.equal(canReviewProducts({status:'completed'}),true);});
+test('cancelled, expired and premature delivery invitations are invalid',()=>{assert.equal(validInvite(null),false);assert.equal(validInvite({purpose:'checkout',status:'expired'}),false);assert.equal(validInvite({purpose:'checkout',status:'cancelled'}),false);assert.equal(validInvite({purpose:'delivery',status:'pending'}),false);assert.equal(validInvite({purpose:'checkout',status:'pending'}),true);assert.equal(validInvite({purpose:'delivery',status:'completed'}),true);});

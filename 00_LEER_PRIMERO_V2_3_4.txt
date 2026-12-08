@@ -1,0 +1,9 @@
+BIEN AMARGOS V2.3.4 — CONTENIDO Y AJUSTE DE INTRO
+
+- PC y tablet >=768 px: sin intro. Celulares: video original conservado.
+- Bien Yerbados: bloque «¿Quiénes somos?» únicamente con texto.
+- Materos por el mundo: frase solicitada y navegación al mapa mejorada.
+
+VER: README_V2_3_4_CAMBIOS.md
+NO ELIMINAR: uploads / base de datos MySQL.
+NO EJECUTAR: db:seed ni scripts demo en producción.

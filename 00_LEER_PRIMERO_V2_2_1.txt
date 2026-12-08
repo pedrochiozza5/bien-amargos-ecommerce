@@ -1,0 +1,18 @@
+BIEN AMARGOS / BIEN YERBADOS — V2.2.1 | Ajustes de contenido
+
+1. Bien Amargos y Bien Yerbados: encabezado de destacados «Los más elegidos por ustedes».
+2. Bien Amargos: bloque verde «Materos por el mundo»; título y CTA enlazan al mapa existente.
+   Bien Yerbados: se oculta COMPLETAMENTE ese bloque de portada.
+3. Bien Yerbados: nuevo correo de contacto bien.yerbados@gmail.com.
+4. Bien Yerbados: categoría «Tu mate siempre bien acompañado».
+
+IMPORTANTE PARA LA INSTALACIÓN EXISTENTE:
+
+• Respaldar la base de datos MySQL y uploads.
+• Subir / compilar la V2.2.1 en staging como en la guía V2.2.
+• Ejecutar una sola vez (o volver a ejecutar: es seguro) desde phpMyAdmin:
+  database/migrations/V2_2_1_CONTENT_UPDATES.sql
+  Esa consulta actualiza el correo guardado en la tabla brands.
+• No ejecutar db:seed en producción: no actualiza el correo existente y puede agregar contenido demo.
+• Comprobar home de ambas marcas, footer y link al mapa.
+• No se modificaron productos, pedidos, stock, variantes ni imágenes.

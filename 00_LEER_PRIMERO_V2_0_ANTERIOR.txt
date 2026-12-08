@@ -1,0 +1,31 @@
+BIEN AMARGOS / BIEN YERBADOS — V2.0 PREMIUM MOBILE (FUENTE)
+=========================================================
+Partimos de v11.3.2 y conservamos sus rutas, backend Fastify, tienda React,
+carrito único, panel administrativo y la estructura de MySQL.
+
+IMPORTANTE:
+Este ZIP es el código fuente, NO un build ya desplegado. Para Hostinger
+hace falta instalar dependencias y compilar. No sobreescribe tu base MySQL.
+La prueba completa de build y Playwright quedó pendiente por falta de red npm
+en el entorno donde se preparó este ZIP. Ver detalles en V2_INFORME.md.
+
+INSTALACIÓN SEGURA EN HOSTINGER
+1. Respaldar MySQL, uploads y versión anterior (v11.3.2).
+2. Subir este código a una aplicación staging de Node.js 22.
+3. Mantener las variables DB_HOST/DB_PORT/DB_USER/DB_PASSWORD/DB_NAME,
+   ORDER_WHATSAPP y el directorio UPLOAD_DIR persistente.
+4. Configurar JWT_SECRET de 32+ caracteres aleatorios en Hostinger.
+   La V2 rechaza arranque de producción con JWT_SECRET ausente/inseguro.
+5. Ejecutar: npm ci
+6. Ejecutar: npm run build
+7. Entrada de Node: server.js
+8. Probar /api/health, inicio, catálogo, variantes, carrito, WhatsApp,
+   contenido/admin, y cuentas de ambas marcas. Usar staging sin stock real.
+9. Recién después pasar a producción, con rollback preparado.
+
+NO EJECUTAR db:seed o setup:demo EN PRODUCCIÓN.
+NO REEMPLAZAR NI BORRAR LAS IMÁGENES PERSISTENTES.
+
+SIN MIGRACIONES ESTRUCTURALES NUEVAS EN V2.
+V2_AUDITORIA_CONTENIDO.sql tiene exclusivamente SELECTs de diagnóstico.
+Más detalles: V2_INFORME.md

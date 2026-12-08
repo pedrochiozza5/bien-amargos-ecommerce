@@ -1,0 +1,14 @@
+BIEN AMARGOS 2.3.2 — INTRO CORREGIDA PARA PC
+
+Carpeta completa de código fuente; mantiene la V2.3.1 y la experiencia iPhone.
+
+Novedad: si PC no puede cargar mate-cebandose-desktop.mp4 intenta inmediatamente el archivo mobile; si ambos fallan, queda imagen poster.
+
+Guía: README_V2_3_2_INTRO_DESKTOP.md
+
+Actualizar en un staging con Node 22: npm ci; npm run build.
+
+Prueba: https://bienamargos.com.ar/?probar-intro=1
+Comprobación de archivo: https://bienamargos.com.ar/intro/mate-cebandose-desktop.mp4
+
+Sin cambios SQL.

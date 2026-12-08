@@ -1,0 +1,53 @@
+{
+  "scope": "Static HTML using actual card CSS and photos bundled with project; not full React application",
+  "results": [
+    {
+      "width": 320,
+      "ratio": 1,
+      "fit": "contain",
+      "overflow": false
+    },
+    {
+      "width": 375,
+      "ratio": 1,
+      "fit": "contain",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "ratio": 1,
+      "fit": "contain",
+      "overflow": false
+    },
+    {
+      "width": 430,
+      "ratio": 1,
+      "fit": "contain",
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "ratio": 1.335483870967742,
+      "fit": "cover",
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "ratio": 1.3380281690140845,
+      "fit": "cover",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "ratio": 1.3333333333333333,
+      "fit": "cover",
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "ratio": 1.3300492610837438,
+      "fit": "cover",
+      "overflow": false
+    }
+  ]
+}

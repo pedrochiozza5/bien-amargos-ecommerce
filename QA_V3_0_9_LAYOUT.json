@@ -1,0 +1,378 @@
+[
+  {
+    "viewport": 320,
+    "body": 320,
+    "columns": 1,
+    "cards": [
+      {
+        "w": 284,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 284,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 284,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 284,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 284,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 284,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 284,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 284,
+        "over": false,
+        "button": 44
+      }
+    ]
+  },
+  {
+    "viewport": 375,
+    "body": 375,
+    "columns": 2,
+    "cards": [
+      {
+        "w": 164,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 164,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 164,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 164,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 164,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 164,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 164,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 164,
+        "over": false,
+        "button": 44
+      }
+    ]
+  },
+  {
+    "viewport": 390,
+    "body": 390,
+    "columns": 2,
+    "cards": [
+      {
+        "w": 171,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 171,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 171,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 171,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 171,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 171,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 171,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 171,
+        "over": false,
+        "button": 44
+      }
+    ]
+  },
+  {
+    "viewport": 430,
+    "body": 430,
+    "columns": 2,
+    "cards": [
+      {
+        "w": 191,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 191,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 191,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 191,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 191,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 191,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 191,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 191,
+        "over": false,
+        "button": 44
+      }
+    ]
+  },
+  {
+    "viewport": 768,
+    "body": 768,
+    "columns": 2,
+    "cards": [
+      {
+        "w": 333,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 333,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 333,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 333,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 333,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 333,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 333,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 333,
+        "over": false,
+        "button": 44
+      }
+    ]
+  },
+  {
+    "viewport": 1024,
+    "body": 1024,
+    "columns": 3,
+    "cards": [
+      {
+        "w": 301,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 301,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 301,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 301,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 301,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 301,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 301,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 301,
+        "over": false,
+        "button": 44
+      }
+    ]
+  },
+  {
+    "viewport": 1440,
+    "body": 1440,
+    "columns": 4,
+    "cards": [
+      {
+        "w": 324,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 324,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 324,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 324,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 324,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 324,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 324,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 324,
+        "over": false,
+        "button": 44
+      }
+    ]
+  },
+  {
+    "viewport": 1920,
+    "body": 1920,
+    "columns": 5,
+    "cards": [
+      {
+        "w": 283,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 283,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 283,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 283,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 283,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 283,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 283,
+        "over": false,
+        "button": 44
+      },
+      {
+        "w": 283,
+        "over": false,
+        "button": 44
+      }
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+# Bien Amargos — SEO público.
+# Los productos se cargan desde /api/products mediante React: no bloquear esa API.
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /checkout
+Disallow: /api/admin/
+Disallow: /api/orders
+Disallow: /api/cron/
+
+Sitemap: https://bienamargos.com.ar/sitemap.xml

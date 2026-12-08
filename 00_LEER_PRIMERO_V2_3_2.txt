@@ -1,0 +1,11 @@
+Bien Amargos V2.3.2 - intro desktop con fallback
+
+1. Hacé backup de archivos y MySQL y desplegá en staging.
+2. Ejecutá npm ci y npm run build.
+3. Confirmá que el deploy contenga /intro/mate-cebandose-desktop.mp4 y /intro/mate-cebandose-mobile.mp4 dentro de dist/client/intro/.
+4. Abrí https://bienamargos.com.ar/intro/mate-cebandose-desktop.mp4 directamente en la PC. Si no carga, revisá publicación de public/intro y caché.
+5. Abrí https://bienamargos.com.ar/?probar-intro=1 en PC en modo incógnito. La primera opción es el video horizontal; si falla, usa automáticamente el MP4 vertical adaptado al ancho de escritorio; si ambos fallan, aparece una imagen fija para no dejar una pantalla negra.
+6. Confirmá mobile sin cambios y que la intro sólo aparezca una vez por sesión.
+7. NO requiere migraciones SQL.
+
+Limitación: no se pudo verificar HTTP del servidor publicado ni build completo desde este entorno.

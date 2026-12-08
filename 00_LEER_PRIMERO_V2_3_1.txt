@@ -1,0 +1,24 @@
+BIEN AMARGOS V2.3.1 - CORRECCION DE INTRO QUE DESAPARECE INMEDIATAMENTE
+
+Esta versión reemplaza V2.3 y conserva el resto de la tienda y el contenido de V2.2.1.
+
+PROBLEMA IDENTIFICADO:
+El componente BrandIntro cerraba la animación en cuanto el navegador notificaba un error de video. Si el video tardaba, no se podía reproducir o devolvía 404, la pantalla desaparecía de inmediato.
+
+CORRECCIONES:
+- La intro dura al menos 3,3 segundos salvo que el usuario toque Saltar o Escape.
+- Si el MP4 falla, muestra imagen de respaldo + logo durante ~3,9 segundos, en lugar de desaparecer.
+- Si el video nunca comienza, cambia automáticamente a la imagen de respaldo.
+- El navegador usa un src MP4 explícito según resolución en lugar de dos elementos source.
+- Tiene cierre de seguridad a los 6,8 segundos para no bloquear la compra.
+- Se actualizó la clave de sesión para probar esta versión sin limpiar almacenamiento anterior.
+
+ANTES DE PUBLICAR:
+1. Hacer backup de sitio y datos.
+2. Probar con Node 22 y npm ci && npm run build en staging.
+3. Abrir /intro/mate-cebandose-mobile.mp4 directamente en el navegador: debe mostrar y reproducir el video, no devolver 404 ni HTML.
+4. Probar https://bienamargos.com.ar/?probar-intro=1 luego de publicar en staging/producción.
+5. Si se ve imagen fija en lugar del video, revisar respuesta HTTP y Content-Type video/mp4 de la ruta MP4.
+
+No se modifican tablas, MySQL, productos ni carrito.
+Más detalles: README_V2_3_1_CORRECCION_INTRO.md

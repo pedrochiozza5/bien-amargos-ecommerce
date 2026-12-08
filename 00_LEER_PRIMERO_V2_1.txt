@@ -1,0 +1,12 @@
+BIEN AMARGOS / BIEN YERBADOS — V2.1 PRODUCT STUDIO (FUENTE)
+
+1. LEÉ README_PRODUCT_STUDIO_V2_1.md antes de actualizar Hostinger.
+2. Hacé backup de MySQL, archivos multimedia y versión V2 anterior.
+3. Esta entrega es el proyecto completo de código fuente: NO contiene node_modules ni dist.
+4. Ejecutá la migración aditiva database/migrations/V2_1_PRODUCT_STUDIO.sql o permití que el backend aplique ensureV9Schema al iniciar.
+5. No importes datos de prueba ni ejecutes scripts seed sobre producción.
+6. Probá en un subdominio/staging antes de publicar.
+7. Requiere Node >=22 y npm ci, npm run build.
+8. Las pruebas automatizadas de lógica pasan. No se ejecutó build completo ni pruebas visuales por dependencias faltantes en este entorno.
+
+Version 2.1.0 basada en V2.0 Premium Mobile. No modifica producción por sí sola.

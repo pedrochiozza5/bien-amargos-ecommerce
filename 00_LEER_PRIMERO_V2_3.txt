@@ -1,0 +1,33 @@
+BIEN AMARGOS / BIEN YERBADOS — V2.3 | INTRO CINEMATOGRÁFICA
+
+Origen: V2.2.1 AJUSTES CONTENIDO (se conservan TODOS los cambios anteriores).
+
+NUEVO:
+- Intro «Bien Amargos · Rondas en todos lados» con el video matecebado.mp4 proporcionado.
+- Video recortado sin franjas negras, sin sonido, versiones diferenciadas para celular y PC.
+- 3,33 segundos de reproducción; salida suave; botón «Saltar intro»; cierre de seguridad.
+- Se muestra sólo en / (Bien Amargos), una vez por sesión de navegador.
+- Se omite si el usuario activó movimiento reducido o ahorro de datos.
+- La tienda carga en paralelo mientras se muestra la bienvenida.
+- No se muestra en Bien Yerbados, ficha de producto, checkout ni administración.
+
+Para volver a probar la intro sin borrar la sesión:
+  https://bienamargos.com.ar/?probar-intro=1
+
+Para entrar directamente a la tienda, sin intro:
+  https://bienamargos.com.ar/?sin-intro=1
+
+INSTALACIÓN:
+1. Respaldar MySQL, uploads y variables de entorno antes de reemplazar nada.
+2. Instalar/compilar en staging con Node.js 22: npm ci && npm run build.
+3. Mantener .env y uploads de producción fuera del ZIP / sin sobreescribir.
+4. Verificar las 2 versiones de video en /intro y reproducir en Safari iOS y Chrome Android.
+5. Revisar ambas home, producto, carrito, admin y checkout WhatsApp.
+6. Publicar sólo después de aprobar QA en staging.
+
+La intro NO modifica MySQL ni requiere nuevas migraciones. Si venís de una versión ANTERIOR
+ a V2.2.1, aplicá primero las migraciones acumuladas según sus guías; no ejecutes db:seed
+ en una base de producción.
+
+Se entrega CÓDIGO FUENTE. En este entorno no se pudo ejecutar npm ci/build completo
+por falta de acceso efectivo a dependencias; las pruebas de elegibilidad de la intro sí pasaron.

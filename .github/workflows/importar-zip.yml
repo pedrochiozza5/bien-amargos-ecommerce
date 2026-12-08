@@ -1,0 +1,68 @@
+name: Importar codigo desde ZIP (unico uso)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'BIEN_AMARGOS_V4_1_GITHUB_PREPARADO.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  importar:
+    if: github.repository == 'pedrochiozza5/bien-amargos-ecommerce'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Verificar integridad del paquete V4.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f BIEN_AMARGOS_V4_1_GITHUB_PREPARADO.zip
+          echo "b328b6b08b31a76b8e67abce8f3dc17715a95e9b62c467d7ac19d5d0c42bceb2  BIEN_AMARGOS_V4_1_GITHUB_PREPARADO.zip" | sha256sum --check
+      - name: Extraer codigo verificado (sin datos de produccion)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+          import zipfile
+
+          package = "BIEN_AMARGOS_V4_1_GITHUB_PREPARADO.zip"
+          with zipfile.ZipFile(package) as z:
+              for entry in z.infolist():
+                  path = pathlib.PurePosixPath(entry.filename)
+                  if path.is_absolute() or ".." in path.parts or "\\" in entry.filename:
+                      raise SystemExit("Ruta ZIP no permitida: " + entry.filename)
+                  if (entry.external_attr >> 16) & 0o170000 == 0o120000:
+                      raise SystemExit("Enlace simbolico ZIP no permitido: " + entry.filename)
+                  if path.parts and path.parts[0] in {".git", "node_modules", "uploads", "storage", "dist"}:
+                      raise SystemExit("Carpeta protegida en ZIP: " + entry.filename)
+                  if path.name == ".env" or (path.name.startswith(".env.") and path.name != ".env.example"):
+                      raise SystemExit("Variable privada en ZIP: " + entry.filename)
+              z.extractall(".")
+          PY
+          test -f package.json
+          test -f server/index.ts
+          test -f src/App.tsx
+          test -f .gitignore
+          rm BIEN_AMARGOS_V4_1_GITHUB_PREPARADO.zip
+      - name: Guardar proyecto y preparar rama de pruebas
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: importar codigo V4.1 verificado (sin archivos privados)"
+            git push origin HEAD:main
+          fi
+          if ! git ls-remote --exit-code --heads origin develop >/dev/null; then
+            git push origin HEAD:refs/heads/develop
+          fi

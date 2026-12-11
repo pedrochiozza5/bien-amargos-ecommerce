@@ -2,9 +2,9 @@ name: Verificar Bien Amargos (staging)
 
 on:
   push:
-    branches: [develop]
+    branches: [develop, 'feature/v4.2-mercadopago']
   pull_request:
-    branches: [main]
+    branches: [main, develop]
   workflow_dispatch:
 
 permissions:
@@ -28,5 +28,7 @@ jobs:
         run: npm run typecheck:web
       - name: Compilar para producción
         run: npm run build
+      - name: Pruebas unitarias
+        run: npm test
       - name: Pruebas SEO
         run: npm run test:seo

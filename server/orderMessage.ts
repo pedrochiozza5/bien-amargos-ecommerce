@@ -12,7 +12,7 @@ export interface WhatsAppItem {
 
 export function makeWhatsappMessage(order: WhatsAppOrder, items: WhatsAppItem[]): string {
   const delivery = order.deliveryType === 'pickup'
-    ? 'Retiro'
+    ? `Retiro${order.address ? ` — ${order.address}` : ''}`
     : `Envío${order.address ? ` — ${order.address}` : ''}`;
   const amount = new Intl.NumberFormat('es-AR', {
     style: 'currency', currency: 'ARS', maximumFractionDigits: 0,

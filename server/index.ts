@@ -9,6 +9,7 @@ import path from 'node:path';
 import { promises as fs } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { catalogRoutes } from './routes/catalog.js';
+import { miCorreoRoutes } from './routes/miCorreo.js';
 import { orderRoutes } from './routes/orders.js';
 import { adminRoutes } from './routes/admin.js';
 import { marketingRoutes } from './routes/marketing.js';
@@ -165,6 +166,7 @@ async function start() {
 
   await app.register(catalogRoutes);
   await app.register(orderRoutes);
+  await app.register(miCorreoRoutes);
   await app.register(adminRoutes);
   await app.register(marketingRoutes);
   await app.register(systemRoutes);

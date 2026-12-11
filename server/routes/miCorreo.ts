@@ -21,9 +21,8 @@ export const miCorreoRoutes:FastifyPluginAsync=async app=>{
     if(!parsed.success)return reply.code(400).send({error:'Revisá el CP, peso y dimensiones del paquete.'});
     try{const result=await client.quote(parsed.data);return {mode:config!.mode,validTo:result.validTo,rates:result.rates};}catch{return reply.code(502).send({error:'No pudimos obtener una cotización válida de MiCorreo.'});}
   });
-  app.post('/api/admin/micorreo/tracking',{preHandler:requirePermission('orders.view'),config:{rateLimit:{max:10,timeWindow:'1 minute'}}},async(request,reply)=>{
+  app.post('/api/admin/micorreo/tracking',{preHandler:gate,config:{rateLimit:{max:10,timeWindow:'1 minute'}}},async(request,reply)=>{
     // Restrict arbitrary carrier lookups to global settings managers, not scoped operators.
-    await gate(request,reply);if(reply.sent)return;
     if(request.user.brandScope)return reply.code(403).send({error:'Se requiere acceso global.'});
     if(!client)return reply.code(503).send({error:'MiCorreo no está configurado.'});
     const parsed=z.object({shippingId:z.string().regex(/^[A-Za-z0-9-]{5,80}$/)}).safeParse(request.body);

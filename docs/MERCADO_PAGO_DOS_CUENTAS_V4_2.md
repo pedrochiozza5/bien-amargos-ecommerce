@@ -15,7 +15,8 @@
 El campo `products.brand_id` es la fuente de verdad. El cliente nunca puede elegir el titular que recibirá el dinero. El servidor obtiene la marca desde los productos efectivamente verificados durante la transacción de compra.
 
 `getMercadoPagoMerchant(brand)` (server/lib/mercadoPagoAccounts.ts) exige:
-- `MP_PAYMENTS_ENABLED=true`
+- `MP_PAYMENTS_ENABLED=true` como interruptor general
+- `MP_AMARGOS_ENABLED=true` o `MP_ENYERBADOS_ENABLED=true` como interruptor independiente (el no inscripto permanece apagado)
 - credenciales completas exclusivas de esa marca
 - `SELLER_USER_ID` distinto entre ambos comercios
 - `ACCESS_TOKEN` distinto entre ambos comercios
@@ -65,9 +66,11 @@ Stack existente: Fastify, TypeScript, MySQL y React/Vite.
 ```dotenv
 MP_PAYMENTS_ENABLED=false
 MP_ENVIRONMENT=test
+MP_AMARGOS_ENABLED=false
 MP_AMARGOS_ACCESS_TOKEN=
 MP_AMARGOS_WEBHOOK_SECRET=
 MP_AMARGOS_SELLER_USER_ID=
+MP_ENYERBADOS_ENABLED=false
 MP_ENYERBADOS_ACCESS_TOKEN=
 MP_ENYERBADOS_WEBHOOK_SECRET=
 MP_ENYERBADOS_SELLER_USER_ID=

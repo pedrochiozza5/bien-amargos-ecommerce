@@ -149,7 +149,7 @@ export const orderRoutes: FastifyPluginAsync = async (app) => {
     if (input.destination && !validDestination(input.destination)) return reply.code(400).send({ error: 'Revisá provincia, localidad y código postal.' });
     if (input.deliveryType === 'shipping' && !input.destination) return reply.code(400).send({ error: 'Indicá provincia, localidad y código postal para el envío.' });
     const destinationLabel = input.destination ? [input.destination.locality, input.destination.province, 'CP ' + input.destination.postalCode].join(', ') : '';
-    const deliveryAddress = input.deliveryType === 'shipping' ? [input.address, destinationLabel].filter(Boolean).join(' — ') : null;
+    const deliveryAddress = input.deliveryType === 'shipping' ? [input.address, destinationLabel].filter(Boolean).join(' — ') : destinationLabel || null;
     if (deliveryAddress && deliveryAddress.length > 500) return reply.code(400).send({ error: 'La dirección completa es demasiado larga.' });
     const conn = await pool.getConnection();
     try {

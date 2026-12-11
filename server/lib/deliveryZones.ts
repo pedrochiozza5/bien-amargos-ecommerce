@@ -7,8 +7,8 @@ export function normalizePlace(value: string): string {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 }
 export function normalizePostalCode(value: string): string | null {
-  const match = /^(?:[A-Z])?(\d{4})(?:[A-Z]{3})?$/.exec(value.trim().toUpperCase());
-  return match?.[1] ?? null;
+  const match = /^(?:[A-Z](\d{4})[A-Z]{3}|(\d{4}))$/.exec(value.trim().toUpperCase());
+  return match?.[1] ?? match?.[2] ?? null;
 }
 function canonicalLocality(province: string, locality: string) {
   const normalized = normalizePlace(locality);

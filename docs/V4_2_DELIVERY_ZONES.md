@@ -1,0 +1,5 @@
+# V4.2 — Zonas de retiro exclusivo
+La configuración global pickup_only_zones usa site_settings, sin nueva migración. Ausente: Mar de Ajó, San Bernardo del Tuyú y Costa Azul. Vacía: ninguna restricción. Editar desde Configuración > Envíos y retiros, una línea Provincia | Localidad | CP. Aplica a ambas marcas.
+El checkout consulta GET /api/delivery-zones sin caché y exige destino estructurado. Si no puede cargar las reglas, solo ofrece retiro. POST /api/orders vuelve a validar el destino de envío y las reglas antes de reservar stock. El CP se valida en formato, no contra un padrón postal oficial; la localidad declarada es la base de la regla y el personal debe revisar discrepancias de domicilio. No se pretende geolocalizar al comprador.
+Los clientes de API antiguos que envíen pedidos shipping sin destination deberán actualizarse; pickup sigue compatible. Envío fuera de zona sigue coordinado por WhatsApp, no cotiza Correo Argentino todavía. No tocar productos.
+QA pendiente: build, typecheck, npm test, E2E con destino local/nacional, guardado de zona, error de API, verificación de stock en solicitudes rechazadas.

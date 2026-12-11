@@ -5,6 +5,7 @@ import type { PoolConnection } from 'mysql2/promise';
 import { nanoid } from 'nanoid';
 import { z } from 'zod';
 import { pool } from '../db.js';
+import { DELIVERY_ZONES_KEY, parsePickupZones, validDestination, isPickupOnly } from '../lib/deliveryZones.js';
 import { makeWhatsappMessage } from '../orderMessage.js';
 import {
   activateV30CompatibilityFallback,
@@ -19,6 +20,7 @@ const checkoutSchema = z.object({
   customerPhone: z.string().trim().max(60).refine(value => { const digits = value.replace(/\D/g, ''); return digits.length >= 8 && digits.length <= 15; }, 'Ingresá un WhatsApp válido.'),
   customerEmail: z.string().trim().email().max(190).optional().or(z.literal('')),
   deliveryType: z.enum(['shipping', 'pickup']),
+  destination: z.object({ province: z.string().trim().max(100), locality: z.string().trim().max(100), postalCode: z.string().trim().max(8) }).optional(),
   address: z.string().trim().max(500).optional().or(z.literal('')),
   notes: z.string().trim().max(1000).optional().or(z.literal('')),
   items: z.array(z.object({ productId: z.number().int().positive(), variantId: z.number().int().positive().optional(), qty: z.number().int().min(1).max(30) })).min(1).max(50),
@@ -131,6 +133,11 @@ export async function restoreStockForOrder(orderId: number, reason: 'cancel_rest
 }
 
 export const orderRoutes: FastifyPluginAsync = async (app) => {
+  app.get('/api/delivery-zones', async (_request, reply) => {
+    reply.header('Cache-Control', 'no-store');
+    const [[setting]] = await pool.query<any[]>('SELECT setting_value AS value FROM site_settings WHERE setting_key=?', [DELIVERY_ZONES_KEY]);
+    return { pickupOnly: parsePickupZones(setting?.value) };
+  });
   // Limit automated stock reservations without limiting browsing the catalog.
   app.post('/api/orders', { config: { rateLimit: { max: 6, timeWindow: '1 minute' } } }, async (request, reply) => {
     const parsed = checkoutSchema.safeParse(request.body);
@@ -139,9 +146,22 @@ export const orderRoutes: FastifyPluginAsync = async (app) => {
     if (input.paymentMethod !== 'whatsapp') return reply.code(409).send({ error: 'Este medio de pago todavía no está habilitado. Podés coordinar por WhatsApp.' });
     if (input.deliveryType === 'shipping' && !input.address?.trim()) return reply.code(400).send({ error: 'Ingresá una dirección para el envío.' });
 
+    if (input.destination && !validDestination(input.destination)) return reply.code(400).send({ error: 'Revisá provincia, localidad y código postal.' });
+    if (input.deliveryType === 'shipping' && !input.destination) return reply.code(400).send({ error: 'Indicá provincia, localidad y código postal para el envío.' });
+    const destinationLabel = input.destination ? [input.destination.locality, input.destination.province, 'CP ' + input.destination.postalCode].join(', ') : '';
+    const deliveryAddress = input.deliveryType === 'shipping' ? [input.address, destinationLabel].filter(Boolean).join(' — ') : null;
+    if (deliveryAddress && deliveryAddress.length > 500) return reply.code(400).send({ error: 'La dirección completa es demasiado larga.' });
     const conn = await pool.getConnection();
     try {
       await conn.beginTransaction();
+      if (input.deliveryType === 'shipping' && input.destination) {
+        const [[zoneSetting]] = await conn.query<any[]>('SELECT setting_value AS value FROM site_settings WHERE setting_key=? FOR UPDATE', [DELIVERY_ZONES_KEY]);
+        const zones = parsePickupZones(zoneSetting?.value);
+        if (isPickupOnly(input.destination, zones)) {
+          await conn.rollback();
+          return reply.code(409).send({ error: 'En tu localidad trabajamos exclusivamente con retiro coordinado.' });
+        }
+      }
       const [[storeSetting]] = await conn.query<any[]>("SELECT setting_value AS value FROM site_settings WHERE setting_key='store_status' LIMIT 1");
       if (storeSetting?.value === 'closed') {
         await conn.rollback();
@@ -151,7 +171,7 @@ export const orderRoutes: FastifyPluginAsync = async (app) => {
       const reservationMinutes = Math.max(Number(reservationSetting?.value || process.env.STOCK_RESERVATION_MINUTES || 30), 5);
       const code = `RND-${new Date().toISOString().slice(2,10).replaceAll('-','')}-${nanoid(5).toUpperCase()}`;
       const reservedUntil = new Date(Date.now() + reservationMinutes * 60_000);
-      const [insertOrder] = await conn.query<any>(`INSERT INTO orders (code, customer_name, customer_phone, customer_email, delivery_type, address, notes, reserved_until) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, [code, input.customerName, input.customerPhone, input.customerEmail || null, input.deliveryType, input.address || null, input.notes || null, reservedUntil]);
+      const [insertOrder] = await conn.query<any>(`INSERT INTO orders (code, customer_name, customer_phone, customer_email, delivery_type, address, notes, reserved_until) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, [code, input.customerName, input.customerPhone, input.customerEmail || null, input.deliveryType, deliveryAddress, input.notes || null, reservedUntil]);
       const orderId = Number(insertOrder.insertId);
       await conn.query('INSERT INTO order_events (order_id,from_status,to_status,note) VALUES (?,NULL,?,?)',[orderId,'pending','Pedido creado']);
       let subtotal = 0;
@@ -231,7 +251,7 @@ export const orderRoutes: FastifyPluginAsync = async (app) => {
       const [[whatsappSetting]] = await conn.query<any[]>("SELECT setting_value AS value FROM site_settings WHERE setting_key='order_whatsapp' LIMIT 1");
       const phone = String(whatsappSetting?.value || process.env.ORDER_WHATSAPP || '5492257410476').replace(/\D/g, '');
       if (phone.length < 8 || phone.length > 15) throw new Error('El número de WhatsApp de la tienda no está configurado correctamente.');
-      const order = { id: orderId, code, customerName: input.customerName, customerPhone: input.customerPhone, deliveryType: input.deliveryType, address: input.address, notes: input.notes, total, reservedUntil };
+      const order = { id: orderId, code, customerName: input.customerName, customerPhone: input.customerPhone, deliveryType: input.deliveryType, address: deliveryAddress, notes: input.notes, total, reservedUntil };
       const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(makeWhatsappMessage(order, finalItems))}`;
       // Insert the event inside the SAME transaction as the order; no phantom alerts.
       const amounts=new Map<string,number>();

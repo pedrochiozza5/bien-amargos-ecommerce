@@ -6,7 +6,8 @@ import { toast } from 'sonner';
 import { CheckoutPaymentMethods } from '@/components/storefront/CheckoutPaymentMethods';
 import { Header } from '@/components/storefront/Header';
 import { StoreBackdrop } from '@/components/storefront/StoreBackdrop';
-import { apiSend } from '@/lib/api';
+import { PROVINCES, validDestination, isPickupOnly, type Destination } from '../../../server/lib/deliveryZones';
+import { apiGet, apiSend } from '@/lib/api';
 import { money } from '@/lib/format';
 import { useCart } from '@/store/cart';
 import { ProductImage } from '@/components/storefront/ProductImage';
@@ -33,6 +34,22 @@ export function CheckoutPage() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [deliveryType, setDeliveryType] = useState<'shipping' | 'pickup'>('pickup');
+  const [destination, setDestination] = useState<Destination>({province:'',locality:'',postalCode:''});
+  const [zones, setZones] = useState<Destination[] | null>(null);
+  const [zoneError, setZoneError] = useState(false);
+  const [zoneRetry, setZoneRetry] = useState(0);
+  const destinationValid = validDestination(destination);
+  const localPickup = !!zones && destinationValid && isPickupOnly(destination,zones);
+  const canShip = !!zones && destinationValid && !localPickup;
+  useEffect(() => {
+    const controller = new AbortController();
+    setZones(null); setZoneError(false);
+    apiGet<{pickupOnly:Destination[]}>('/api/delivery-zones',controller.signal)
+      .then(data=>{if(!controller.signal.aborted)setZones(data.pickupOnly)})
+      .catch(()=>{if(!controller.signal.aborted)setZoneError(true)});
+    return ()=>controller.abort();
+  },[zoneRetry]);
+  useEffect(()=>{if(!canShip)setDeliveryType('pickup')},[canShip]);
   // A refresh after stock reservation must not lose the customer's WhatsApp link.
   const [done, setDone] = useState<DoneOrder | null>(readPendingOrder);
   const brand: BrandId = items.some((i) => i.brandId === 'enyerbados') && !items.some((i) => i.brandId === 'amargos') ? 'enyerbados' : 'amargos';
@@ -51,6 +68,8 @@ export function CheckoutPage() {
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!items.length || loading) return;
+    if (!destinationValid) { toast.error('Completá provincia, localidad y código postal válidos.'); return; }
+    if (deliveryType === 'shipping' && !canShip) { toast.error('Revisá la localidad y las opciones de entrega.'); return; }
     const fd = new FormData(e.currentTarget);
     const phone = String(fd.get('customerPhone') || '').replace(/\D/g, '');
     if (phone.length < 8 || phone.length > 15) {
@@ -65,6 +84,7 @@ export function CheckoutPage() {
         customerPhone: fd.get('customerPhone'),
         customerEmail: fd.get('customerEmail'),
         deliveryType,
+        destination: destinationValid ? destination : undefined,
         paymentMethod: 'whatsapp',
         address: fd.get('address'),
         notes: fd.get('notes'),
@@ -142,19 +162,27 @@ export function CheckoutPage() {
                   </div>
 
                   <h2 className="mt-7 flex items-center gap-2 text-sm font-black text-[#174d35]"><span className="grid h-7 w-7 place-items-center rounded-full bg-[#174d35]/10 text-xs">02</span> ¿Cómo lo recibís?</h2>
-                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                    <label className="grid gap-2 text-xs font-bold text-black/65">Provincia<select required className="checkout-input" autoComplete="address-level1" value={destination.province} onChange={e=>setDestination(d=>({...d,province:e.target.value,locality:'',postalCode:''}))}><option value="">Seleccioná provincia</option>{PROVINCES.map(p=><option key={p} value={p}>{p}</option>)}</select></label>
+                    <label className="grid gap-2 text-xs font-bold text-black/65">Localidad<input required maxLength={100} className="checkout-input" autoComplete="address-level2" value={destination.locality} onChange={e=>setDestination(d=>({...d,locality:e.target.value}))} placeholder="Ej. Mar de Ajó"/></label>
+                    <label className="grid gap-2 text-xs font-bold text-black/65 sm:col-span-2">Código postal<input required maxLength={8} className="checkout-input" autoComplete="postal-code" value={destination.postalCode} onChange={e=>setDestination(d=>({...d,postalCode:e.target.value}))} placeholder="Ej. 7109 o CPA"/></label>
+                  </div>
+                  {localPickup && <div role="status" className="mt-4 rounded-[20px] border border-[#174d35]/20 bg-[#174d35]/8 p-4 text-sm text-[#174d35]"><strong>¡Estás en nuestra zona local!</strong><p className="mt-1 text-xs">Para tu localidad trabajamos exclusivamente con retiro coordinado. Acordamos punto y horario sin costo de envío.</p></div>}
+                  {!zones && <p role="status" className="mt-3 text-xs text-black/65">{zoneError?'No pudimos consultar los envíos. Podés elegir retiro o reintentar.':'Consultando opciones de entrega…'} {zoneError&&<button type="button" className="underline" onClick={()=>setZoneRetry(n=>n+1)}>Reintentar</button>}</p>}
+                  {zones && !destinationValid && <p className="mt-3 text-xs text-black/65">Completá provincia, localidad y código postal para ver las opciones de envío.</p>}
+                  <div className={`mt-3 grid gap-3 ${canShip?'sm:grid-cols-2':''}`}>
                     <motion.button whileTap={{ scale: .985 }} type="button" onClick={() => setDeliveryType('pickup')} className={`relative overflow-hidden rounded-[24px] border p-5 text-left transition ${deliveryType === 'pickup' ? 'border-[#174d35] bg-[#174d35] text-white shadow-lg' : 'border-black/10 bg-white/58 hover:bg-white/80'}`}>
                       <AnimatePresence>{deliveryType === 'pickup' && <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} className="absolute right-4 top-4 grid h-6 w-6 place-items-center rounded-full bg-white text-[#174d35]"><Check size={13}/></motion.span>}</AnimatePresence>
                       <MapPin size={20} /><div className="mt-3 text-sm font-black">Retiro coordinado</div><div className={`mt-1 text-xs leading-relaxed ${deliveryType === 'pickup' ? 'text-white/60' : 'text-black/45'}`}>Acordamos punto y horario.</div>
                     </motion.button>
-                    <motion.button whileTap={{ scale: .985 }} type="button" onClick={() => setDeliveryType('shipping')} className={`relative overflow-hidden rounded-[24px] border p-5 text-left transition ${deliveryType === 'shipping' ? 'border-[#d7c6ad] bg-[#d7c6ad] text-[#17311f] shadow-lg' : 'border-black/10 bg-white/58 hover:bg-white/80'}`}>
+                    {canShip && <motion.button whileTap={{ scale: .985 }} type="button" onClick={() => setDeliveryType('shipping')} className={`relative overflow-hidden rounded-[24px] border p-5 text-left transition ${deliveryType === 'shipping' ? 'border-[#d7c6ad] bg-[#d7c6ad] text-[#17311f] shadow-lg' : 'border-black/10 bg-white/58 hover:bg-white/80'}`}>
                       <AnimatePresence>{deliveryType === 'shipping' && <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} className="absolute right-4 top-4 grid h-6 w-6 place-items-center rounded-full bg-[#17311f] text-white"><Check size={13}/></motion.span>}</AnimatePresence>
                       <Truck size={20} /><div className="mt-3 text-sm font-black">Envío</div><div className={`mt-1 text-xs leading-relaxed ${deliveryType === 'shipping' ? 'text-[#17311f]/65' : 'text-black/45'}`}>Coordinamos costo y correo.</div>
-                    </motion.button>
+                    </motion.button>}
                   </div>
 
                   {deliveryType === 'shipping' ? (
-                    <motion.label initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="mt-4 grid gap-2 text-xs font-bold text-black/55">Dirección completa<input required name="address" autoComplete="street-address" className="checkout-input" placeholder="Calle, número, localidad y provincia" /></motion.label>
+                    <motion.label initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="mt-4 grid gap-2 text-xs font-bold text-black/55">Dirección completa<input required name="address" autoComplete="street-address" className="checkout-input" placeholder="Calle, número, piso y departamento" /></motion.label>
                   ) : <input type="hidden" name="address" value="" />}
 
                   <label className="mt-4 grid gap-2 text-xs font-bold text-black/55">Nota para el pedido <span className="font-normal text-black/35">(opcional)</span><textarea name="notes" rows={4} className="checkout-input resize-none" placeholder="Color preferido, referencia, consulta…" /></label>

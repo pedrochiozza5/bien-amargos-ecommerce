@@ -9,6 +9,8 @@ import {
 const twoMerchants = {
   MP_PAYMENTS_ENABLED: 'true',
   MP_ENVIRONMENT: 'test',
+  MP_AMARGOS_ENABLED: 'true',
+  MP_ENYERBADOS_ENABLED: 'true',
   MP_AMARGOS_ACCESS_TOKEN: 'TEST-access-token-amargos',
   MP_AMARGOS_WEBHOOK_SECRET: 'test-webhook-amargos',
   MP_AMARGOS_SELLER_USER_ID: '11111',
@@ -29,6 +31,12 @@ test('disabled by default, even with credentials', () => {
   assert.deepEqual(mercadoPagoBrandAvailability({ ...twoMerchants, MP_PAYMENTS_ENABLED: 'false' }), {
     amargos: false, enyerbados: false,
   });
+});
+
+test('a brand can remain disabled while the other is active', () => {
+  const env = { ...twoMerchants, MP_ENYERBADOS_ENABLED: 'false' };
+  assert.equal(getMercadoPagoMerchant('enyerbados', env), null);
+  assert.equal(getMercadoPagoMerchant('amargos', env)?.sellerUserId, '11111');
 });
 
 test('missing credentials never fall back to the other merchant', () => {

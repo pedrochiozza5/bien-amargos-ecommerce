@@ -41,6 +41,7 @@ export function getMercadoPagoMerchant(
 
   const environment: PaymentEnvironment = env.MP_ENVIRONMENT === 'production' ? 'production' : 'test';
   const prefix = brand === 'amargos' ? 'MP_AMARGOS' : 'MP_ENYERBADOS';
+  if (env[`${prefix}_ENABLED`] !== 'true') return null;
   const otherPrefix = brand === 'amargos' ? 'MP_ENYERBADOS' : 'MP_AMARGOS';
   const accessToken = env[`${prefix}_ACCESS_TOKEN`]?.trim() || '';
   const webhookSecret = env[`${prefix}_WEBHOOK_SECRET`]?.trim() || '';

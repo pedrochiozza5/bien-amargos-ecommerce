@@ -13,6 +13,8 @@ import {
 } from '../lib/marketing.js';
 
 const checkoutSchema = z.object({
+  // V4.2: fail closed until verified payment providers and reservation handling are wired.
+  paymentMethod: z.enum(['whatsapp', 'transfer', 'mercadopago']).default('whatsapp'),
   customerName: z.string().trim().min(2).max(160),
   customerPhone: z.string().trim().max(60).refine(value => { const digits = value.replace(/\D/g, ''); return digits.length >= 8 && digits.length <= 15; }, 'Ingresá un WhatsApp válido.'),
   customerEmail: z.string().trim().email().max(190).optional().or(z.literal('')),
@@ -134,6 +136,7 @@ export const orderRoutes: FastifyPluginAsync = async (app) => {
     const parsed = checkoutSchema.safeParse(request.body);
     if (!parsed.success) return reply.code(400).send({ error: 'Revisá los datos del pedido.', details: parsed.error.flatten() });
     const input = parsed.data;
+    if (input.paymentMethod !== 'whatsapp') return reply.code(409).send({ error: 'Este medio de pago todavía no está habilitado. Podés coordinar por WhatsApp.' });
     if (input.deliveryType === 'shipping' && !input.address?.trim()) return reply.code(400).send({ error: 'Ingresá una dirección para el envío.' });
 
     const conn = await pool.getConnection();
